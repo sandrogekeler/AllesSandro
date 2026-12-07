@@ -67,8 +67,8 @@ the section its type names:
 - chore: Build with Go 1.26.10
 ```
 
-Types: `feature`, `fix` (or `bug`), `chore`, `docs`, `skip`. `chore` and `docs`
-lines are counted in the notes' footer, not listed; `skip` lines are left out.
+Types: `feature` (or `feat`), `fix` (or `bug`), `chore`, `docs`, `skip`.
+`chore` and `docs` lines are counted in the notes' footer, not listed; `skip` lines are left out.
 A line the gate cannot read (unknown type, no text) holds `pr-labelled` pending
 and names the line. Split a PR only when a part is risky on its own, has to be
 revertable on its own, or ships at a different time.
