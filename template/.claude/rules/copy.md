@@ -20,6 +20,10 @@ explain how a part works and why.
 - A label names the thing. No code glyphs or accent colour on a label
   (`[i] about`, `>_ features`), and no single word in a headline coloured
   for emphasis.
+- No glyph between two facts: no middle dot (·), bullet (•), pipe (|), slash
+  or dash as a separator, and no arrow (→, ›) in a label. Give each fact its
+  own element and separate them with space or a line, or write the words:
+  "Frangfurd" with "Pack 1.0.18" beneath it, not "Frangfurd · Pack 1.0.18".
 - A headline says what is there, not a slogan: "Scheduler", not "Automate
   everything".
 - No line that explains the layout: no subtitle beside a heading, no sentence
