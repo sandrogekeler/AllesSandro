@@ -17,13 +17,13 @@ explain how a part works and why.
   and limits, where it shows up, and anything a user expects anyway:
   "Export: Save the report as a PDF", not "Renders the report to an A4 PDF in
   under 2 s. Works with long tables".
-- A label names the thing. No code glyphs or accent colour on a label
-  (`[i] about`, `>_ features`), and no single word in a headline coloured
-  for emphasis.
-- No glyph between two facts: no middle dot (·), bullet (•), pipe (|), slash
-  or dash as a separator, and no arrow (→, ›) in a label. Give each fact its
-  own element and separate them with space or a line, or write the words:
-  "Frangfurd" with "Pack 1.0.18" beneath it, not "Frangfurd · Pack 1.0.18".
+- Structure and emphasis come from layout and type: position, spacing, size,
+  weight, a muted colour. A glyph or an accent colour never stands in for
+  them: no separator between facts on one line (`·`, `•`, `|`, `/`, `–`), no
+  arrow or code glyph on a label (`→ next`, `[i] about`, `>_ features`), no
+  single word in a headline coloured for emphasis. Two facts become two
+  elements, or words: "Frangfurd" with "Pack 1.0.18" beneath it, not
+  "Frangfurd · Pack 1.0.18".
 - A headline says what is there, not a slogan: "Scheduler", not "Automate
   everything".
 - No line that explains the layout: no subtitle beside a heading, no sentence
