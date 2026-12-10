@@ -14,7 +14,8 @@ Every PR needs at least one `area:` label and either a `## Changelog` section
 has both halves. A PR with a `type:` label and no section passes with a warning
 that the release notes will use its title, so a branch rule requiring
 `pr-labelled` still lets it merge. The taxonomy is seeded as
-`.github/labels.json` and applied by the `labels` workflow.
+`.github/labels.json` and applied by the `labels` workflow, which also deletes
+GitHub's default labels that the file does not keep and nothing carries.
 
 | Label | Meaning |
 |---|---|
