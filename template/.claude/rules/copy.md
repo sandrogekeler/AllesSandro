@@ -26,9 +26,12 @@ explain how a part works and why.
   "Frangfurd · Pack 1.0.18".
 - A headline says what is there, not a slogan: "Scheduler", not "Automate
   everything".
-- No line that explains the layout: no subtitle beside a heading, no sentence
-  telling the reader what they are about to see. A control that explains
-  itself, like a search bar, stands alone.
+- A heading stands alone. No eyebrow above it (`03 TRANSIT`), no subtitle
+  beside it, no sentence telling the reader what they are about to see: each
+  says again what the heading and the content say. A section is numbered only
+  when the reader follows the sections in order or cites them by number
+  ("Step 2 of 3"). A control that explains itself, like a search bar, stands
+  alone.
 - Header facts are fixed per kind of page, and few. A fact that does not apply
   to every page of its kind does not belong in the header.
 - A header fact's label is a plain noun, its value a number and unit: "Duration
