@@ -21,7 +21,8 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
    - Turn on private vulnerability reporting, secret scanning and push protection.
    - If `claude_action` is on: install the [Claude GitHub App](https://github.com/apps/claude)
      and add `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` as a repo secret.
-   - Run the `labels` workflow once (Actions tab, "Run workflow") to create the labels.
+   - Run the `labels` workflow once (Actions tab, "Run workflow") to create the labels and
+     delete GitHub's unused defaults.
 5. Fill in the TODOs in `AGENTS.md` and `agent_docs/`. `python3 .claude/suite-check.py` fails its
    "template placeholders" check until none is left.
 
