@@ -4,8 +4,9 @@
 
 1. Change `template/` (or `copier.yml`) here in a PR. CI renders every project
    kind and simulates an update.
-2. After merge, tag `main`: Actions > Tag > Run workflow, enter `X.Y.Z`.
-   (Or `git tag vX.Y.Z && git push origin vX.Y.Z`.) Semver: breaking (a
+2. After merge, release `main`: Actions > Tag > Run workflow, enter `X.Y.Z`.
+   It tags `vX.Y.Z` and publishes a release with generated notes. (Or
+   `gh release create vX.Y.Z --generate-notes`.) Semver: breaking (a
    question removed, a locked file renamed) bumps major.
 3. Renovate sees the new tag and opens "Update AllesSandro template to vX.Y.Z"
    in every repo whose `.copier-answers.yml` points here. Each repo's CI runs.

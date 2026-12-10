@@ -1,4 +1,5 @@
-# Tags main as a new template version, without a GitHub release.
+# Tags main as a new template version and publishes it as a GitHub release,
+# with GitHub's generated notes, so the repo page shows the latest version.
 # Actions > Tag > Run workflow, then enter the version.
 name: Tag
 
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
-      - name: Tag main
+      - name: Tag and release main
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
@@ -28,5 +29,6 @@ jobs:
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" --silent 2>/dev/null; then
             echo "::error::v$VERSION exists"; exit 1
           fi
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA" --silent
-          echo "Tagged $GITHUB_SHA as v$VERSION"
+          gh api "repos/$GITHUB_REPOSITORY/releases" -f tag_name="v$VERSION" \
+            -f target_commitish="$GITHUB_SHA" -F generate_release_notes=true --silent
+          echo "Released $GITHUB_SHA as v$VERSION"
