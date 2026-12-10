@@ -70,7 +70,7 @@ kind:
     Python tool or service: python-service
     Static website: static-site
     Library: library
-    Minecraft mod (Java / Gradle): minecraft-mod
+    Java app (Gradle): minecraft-mod  # old value kept: existing answers files store it
     Other: other
   default: other
 
