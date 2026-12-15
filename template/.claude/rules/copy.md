@@ -23,6 +23,10 @@ a part works and why.
   single word in a headline set apart by colour or italic. Two facts become
   two elements, or words: "Frangfurd" with "Pack 1.0.18" beneath it, not
   "Frangfurd · Pack 1.0.18".
+- Decoration carries information or goes. A tag or pill marks only a status
+  or a filter the user acts on. No border box or divider where spacing already
+  groups or separates. No gradient, dither or ASCII art as background or
+  filler. A few named colours, not a ladder of tints and opacities of one hue.
 - A heading says what is there, not a slogan: "Scheduler", not "Automate
   everything". It stands alone: no eyebrow above it (`03 TRANSIT`), no
   subtitle beside it. Both say again what the heading says. A section is

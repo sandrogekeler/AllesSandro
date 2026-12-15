@@ -15,7 +15,8 @@ A guideline, not a mandate: no project font is prescribed. When choosing one:
   Arial, Geist, Geist Mono, Space Grotesk, Instrument Serif and a bare system
   stack. Keep one only where the project already uses it as its brand font.
 - Avoid the generated-page treatments: monospace for small labels out of
-  habit, one family for everything.
+  habit, one family for everything, italics for emphasis, all-caps subtitles,
+  a period after a heading.
 - Prefer OFL fonts (Google Fonts, Fontsource) so the files can be committed and
   self-hosted. Never commit fonts whose licence forbids redistribution (for
   example Fontshare's ITF Free Font License); load them at runtime.
