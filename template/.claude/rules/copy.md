@@ -28,11 +28,11 @@ a part works and why.
   groups or separates. No gradient, dither or ASCII art as background or
   filler. A few named colours, not a ladder of tints and opacities of one hue.
 - A heading says what is there, not a slogan: "Scheduler", not "Automate
-  everything". It stands alone: no eyebrow above it (`03 TRANSIT`), no
-  subtitle beside it. Both say again what the heading says. A section is
-  numbered only when the reader follows the sections in order or cites them
-  by number ("Step 2 of 3"). A control that explains itself, like a search
-  bar, stands alone too.
+  everything", with no period. It stands alone: no eyebrow above it
+  (`03 TRANSIT`), no subtitle beside it. Both say again what the heading
+  says. A section is numbered only when the reader follows the sections in
+  order or cites them by number ("Step 2 of 3"). A control that explains
+  itself, like a search bar, stands alone too.
 - Header facts are fixed per kind of page, and few. A fact that does not apply
   to every page of its kind does not belong in the header.
 - A header fact's label is a plain noun, its value a number and unit: "Duration
