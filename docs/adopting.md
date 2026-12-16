@@ -18,11 +18,14 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
      If the [Renovate app](https://github.com/apps/renovate) is installed for
      "All repositories" of the account or organization, a new repo is covered
      but starts in **Silent** mode, which opens no pull requests and no issues.
-     Sign in at [developer.mend.io](https://developer.mend.io) with GitHub, open
-     the repo and switch it from Silent to **Interactive**. Interactive can also
-     be set once for the whole organization there. An app installed for "Only
-     selected repositories" needs the new repo added, and is Interactive by
-     default.
+     There is no "Interactive" button: a repo is Interactive once these
+     switches are set. Sign in at [developer.mend.io](https://developer.mend.io)
+     with GitHub, open the account or organization (or one repo), then
+     Settings → Dependencies. Turn on Dependency Updates, turn off Silent
+     mode, and under Renovate turn on Automated PRs, Require config file and
+     Create onboarding PRs. Set on the organization, it covers every repo in
+     it. An app installed for "Only selected repositories" needs the new repo
+     added, and is Interactive by default.
    - **Ruleset** (stops a pull request merging until its checks pass).
      Settings → Rules → Rulesets → New ruleset → New branch ruleset. Set
      Enforcement status to Active. Under Target branches, Add target → Include
