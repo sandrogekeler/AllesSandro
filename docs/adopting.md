@@ -11,18 +11,51 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
    and Renovate cannot look up tags for the `gh:` shorthand.
 3. Commit everything, including `.copier-answers.yml`, and push to the default
    branch.
-4. One-time repo settings (GitHub has no account-wide defaults for these on a
-   personal account):
-   - Install the [Renovate app](https://github.com/apps/renovate) on the repo.
-     Installed for "All repositories", Mend runs it in Silent mode, which opens
-     no PRs: set the repo to Interactive at developer.mend.io.
-   - Add a ruleset on the default branch requiring `pr-labelled`, `template-guard` and
-     `renovate/artifacts` (rulesets are free on public repos).
-   - Turn on private vulnerability reporting, secret scanning and push protection.
-   - If `claude_action` is on: install the [Claude GitHub App](https://github.com/apps/claude)
-     and add `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` as a repo secret.
-   - Run the `labels` workflow once (Actions tab, "Run workflow") to create the labels and
-     delete GitHub's unused defaults.
+4. Set up the repo on GitHub. Copier cannot do this part: these are settings,
+   not files, and a personal account has no defaults that carry them to a new
+   repo. Each item below says where it lives.
+   - **Renovate** (opens a pull request when AllesSandro has a new version).
+     If the [Renovate app](https://github.com/apps/renovate) is installed for
+     "All repositories" of the account or organization, a new repo is covered
+     but starts in **Silent** mode, which opens no pull requests and no issues.
+     There is no "Interactive" button: a repo is Interactive once these
+     switches are set. Sign in at [developer.mend.io](https://developer.mend.io)
+     with GitHub, open the account or organization (or one repo), then
+     Settings → Dependencies. Turn on Dependency Updates, turn off Silent
+     mode, and under Renovate turn on Automated PRs, Require config file and
+     Create onboarding PRs. Set on the organization, it covers every repo in
+     it. An app installed for "Only selected repositories" needs the new repo
+     added, and is Interactive by default.
+   - **Ruleset** (stops a pull request merging until its checks pass).
+     Settings → Rules → Rulesets → New ruleset → New branch ruleset. Set
+     Enforcement status to Active. Under Target branches, Add target → Include
+     default branch. Tick "Require status checks to pass", then add these two
+     checks by name: `pr-labelled` and `markers` (the job in the
+     `template-guard` workflow; a check is named after its job, so requiring
+     `template-guard` blocks every merge). Do not add `renovate/artifacts`:
+     Renovate posts it only on its own pull requests when an update fails, so
+     a pull request you open never gets it and could never merge. Rulesets
+     are free on public repos and need GitHub Pro on a private one.
+   - **Secret scanning, push protection and private vulnerability reporting**.
+     These are not in the ruleset or in branch protection. Settings → Advanced
+     Security, in the sidebar's "Security and quality" group (it used to be
+     called "Code security"). Click Enable next to "Secret Protection", then next to "Push
+     protection", then next to "Private vulnerability reporting".
+   - **Claude secret**, only if you answered yes to `claude_action`. The
+     template's `claude.yml` workflow runs Claude Code when someone writes
+     `@claude` in an issue, a pull request comment or a review on GitHub.
+     Nothing else uses the secret: Claude Code on your computer or in a cloud
+     session signs in on its own. Install the [Claude GitHub
+     App](https://github.com/apps/claude) on the repo, then Settings → Secrets
+     and variables → Actions → New repository secret, named either
+     `ANTHROPIC_API_KEY` (a key from the Claude Console) or
+     `CLAUDE_CODE_OAUTH_TOKEN` (the output of `claude setup-token`, which bills
+     your subscription). One of the two is enough. The template ships no
+     GitHub workflow for other agents (Codex, Gemini, Qwen): `GEMINI.md` only
+     points Gemini CLI at the rules when it runs in a checkout. Calling one of
+     them from GitHub needs that agent's own action and its own key.
+   - **Labels**. Actions tab → `labels` → Run workflow, once. It creates the
+     labels the template uses and deletes GitHub's unused defaults.
 5. Fill in the TODOs in `AGENTS.md` and `agent_docs/`. `python3 .claude/suite-check.py` fails its
    "template placeholders" check until none is left.
 
