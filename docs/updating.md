@@ -41,7 +41,8 @@ Renovate commits the file with the markers and flags the PR three ways:
 3. for conflicted files that are new, an **"ℹ️ Artifact update notice"** comment.
 
 The project's own **`markers`** check (the `template-guard` workflow) also
-goes red, and so does the "template conflicts" line of `python3 .claude/suite-check.py`.
+goes red, and so does the "template conflicts" line of
+`python3 .claude/suite-check.py`.
 
 Renovate's source notes that Copier sometimes reports conflicts that are not
 real: read the diff before assuming anything was lost.
