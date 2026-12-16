@@ -50,10 +50,18 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
      and variables → Actions → New repository secret, named either
      `ANTHROPIC_API_KEY` (a key from the Claude Console) or
      `CLAUDE_CODE_OAUTH_TOKEN` (the output of `claude setup-token`, which bills
-     your subscription). One of the two is enough. The template ships no
-     GitHub workflow for other agents (Codex, Gemini, Qwen): `GEMINI.md` only
-     points Gemini CLI at the rules when it runs in a checkout. Calling one of
-     them from GitHub needs that agent's own action and its own key.
+     your subscription). One of the two is enough.
+   - **Gemini secret**, only if you answered yes to `gemini_action`. The
+     template's `gemini.yml` workflow runs Gemini CLI when the owner or a
+     collaborator starts a comment, a review or an issue with `@gemini-cli`.
+     It reads the repo and answers in a comment; it cannot change code.
+     Create a key at [Google AI Studio](https://aistudio.google.com/apikey),
+     then add it as a repository secret named `GEMINI_API_KEY` (same click
+     path as above). No app to install.
+   - **Codex** is not in the template: connect the repo to Codex in ChatGPT
+     and write `@codex review` in a pull request comment
+     ([OpenAI docs](https://developers.openai.com/codex/integrations/github)).
+     It needs no secret.
    - **Labels**. Actions tab → `labels` → Run workflow, once. It creates the
      labels the template uses and deletes GitHub's unused defaults.
 5. Fill in the TODOs in `AGENTS.md` and `agent_docs/`. `python3 .claude/suite-check.py` fails its

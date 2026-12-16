@@ -60,9 +60,9 @@ done
 python3 -I "$WORK/out/wails-desktop/.github/scripts/release-notes_test.py" >/dev/null || fail "release-notes_test.py fails in a rendered project"
 
 echo "== optional parts switch off"
-render bare -d kind=other -d aislop=false -d claude_action=false -d release_notes=false
+render bare -d kind=other -d aislop=false -d claude_action=false -d gemini_action=false -d release_notes=false
 check_project "$WORK/out/bare"
-for f in .github/workflows/aislop.yml .github/workflows/claude.yml .aislop .aislopignore .github/scripts/release-notes.py .github/scripts/release-notes_test.py .github/release.yml .github/changelog.json; do
+for f in .github/workflows/aislop.yml .github/workflows/claude.yml .github/workflows/gemini.yml .aislop .aislopignore .github/scripts/release-notes.py .github/scripts/release-notes_test.py .github/release.yml .github/changelog.json; do
   [ ! -e "$WORK/out/bare/$f" ] || fail "bare should not have $f"
 done
 # The gate reads a Changelog section with this parser whether or not the
