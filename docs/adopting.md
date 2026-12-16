@@ -13,7 +13,7 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
    branch.
 4. Set up the repo on GitHub. Copier cannot do this part: these are settings,
    not files, and a personal account has no defaults that carry them to a new
-   repo. Each item below says where it lives.
+   repo.
    - **Renovate** (opens a pull request when AllesSandro has a new version).
      If the [Renovate app](https://github.com/apps/renovate) is installed for
      "All repositories" of the account or organization, a new repo is covered
@@ -31,16 +31,15 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
      Enforcement status to Active. Under Target branches, Add target → Include
      default branch. Tick "Require status checks to pass", then add these two
      checks by name: `pr-labelled` and `markers` (the job in the
-     `template-guard` workflow; a check is named after its job, so requiring
-     `template-guard` blocks every merge). Do not add `renovate/artifacts`:
-     Renovate posts it only on its own pull requests when an update fails, so
-     a pull request you open never gets it and could never merge. Rulesets
+     `template-guard` workflow; GitHub names a check after its job). Do not
+     add `template-guard` or `renovate/artifacts`: no check of those names
+     reports on a pull request you open, so it could never merge. Rulesets
      are free on public repos and need GitHub Pro on a private one.
    - **Secret scanning, push protection and private vulnerability reporting**.
      These are not in the ruleset or in branch protection. Settings → Advanced
      Security, in the sidebar's "Security and quality" group (it used to be
-     called "Code security"). Click Enable next to "Secret Protection", then next to "Push
-     protection", then next to "Private vulnerability reporting".
+     called "Code security"). Click Enable next to "Secret Protection", "Push
+     protection" and "Private vulnerability reporting".
    - **Claude secret**, only if you answered yes to `claude_action`. The
      template's `claude.yml` workflow runs Claude Code when someone writes
      `@claude` in an issue, a pull request comment or a review on GitHub.
