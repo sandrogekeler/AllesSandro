@@ -32,10 +32,14 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
      ([changelog](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)).
      `pr-labelled.yml` runs on that event, so without the policy every run
      ends in "startup failure" and the required `pr-labelled` check below
-     never turns green. Settings → Actions → Policies, create a policy that
-     allows the `pull_request_target` event, and target it at the workflow
-     file `.github/workflows/pr-labelled.yml` only. Set on an organization,
-     it covers all its repos. Private repos are not affected.
+     never turns green. It hits repos of a personal account and of an
+     organization alike; private repos are not affected. On the organization
+     (covers all its repos) or on each personal repo: Settings → Actions →
+     Policies → New policy. Name it `pr-labelled`, Enforcement status Active.
+     On an organization, Target repositories: All repositories. Target
+     workflows → Add target → path `.github/workflows/pr-labelled.yml`. Tick
+     Restrict events and make sure Allowed events lists `pull_request_target`
+     (Add values if not). Save changes.
    - **Ruleset** (stops a pull request merging until its checks pass).
      Settings → Rules → Rulesets → New ruleset → New branch ruleset. Set
      Enforcement status to Active. Under Target branches, Add target → Include
