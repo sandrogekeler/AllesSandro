@@ -26,6 +26,19 @@ Requires `pipx install copier` (or `pip install copier`), version 9.4 or later.
      Create onboarding PRs. Set on the organization, it covers every repo in
      it. An app installed for "Only selected repositories" needs the new repo
      added, and is Interactive by default.
+   - **Actions policy for `pr-labelled`**, on a public repo only. Since
+     2026-12-02 GitHub blocks the `pull_request_target` event in public repos
+     unless a policy allows it
+     ([changelog](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)).
+     `pr-labelled.yml` runs on that event: without the policy every run ends
+     in "startup failure" and the required `pr-labelled` check never passes.
+     Set it once on an organization, or on each public repo of a personal
+     account: Settings → Actions →
+     Policies → New policy. Name it `pr-labelled`, Enforcement status Active.
+     On an organization, Target repositories: All repositories. Target
+     workflows → Add target → path `.github/workflows/pr-labelled.yml`. Tick
+     Restrict events and make sure Allowed events lists `pull_request_target`
+     (Add values if not). Save changes.
    - **Ruleset** (stops a pull request merging until its checks pass).
      Settings → Rules → Rulesets → New ruleset → New branch ruleset. Set
      Enforcement status to Active. Under Target branches, Add target → Include
