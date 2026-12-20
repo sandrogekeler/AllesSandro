@@ -11,9 +11,9 @@
   say which. A choice that changes what gets built: ask. With nobody there
   to answer, ask in the pull request and build only what it leaves open.
 - Never without a yes: push to the default branch, tag, release, delete a
-  branch or data, change repo settings, labels or secrets, send anything
-  outside the repo, spend money.
-- A change across several parts of the code starts with a short plan.
+  branch or data, change settings or secrets, send anything out, spend money.
+- Before building, state what changes and which rule covers it. Plan first
+  when no rule does, or it spans modules, an interface, data or a dependency.
 - A defect found on the way becomes an issue. An idea goes under
   "Follow-ups" in the pull request, not into the change.
 - Before writing text a user reads, read `.claude/rules/copy.md`.
