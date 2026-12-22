@@ -11,7 +11,7 @@
   say which. A choice that changes what gets built: ask. With nobody there
   to answer, ask in the pull request and build only what it leaves open.
 - Never without a yes: push to the default branch, tag, release, delete a
-  branch or data, change settings or secrets, send anything out, spend money.
+  branch or data, change settings or secrets, spend money, post outside GitHub.
 - Before building, state what changes and which rule covers it. Plan first
   when no rule does, or it spans modules, an interface, data or a dependency.
 - A defect found on the way becomes an issue. An idea goes under
