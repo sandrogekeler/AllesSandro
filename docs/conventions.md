@@ -110,7 +110,9 @@ work; developer docs may explain it. It loads with markup, style, component and
 Markdown files, and `working.md` sends an agent to it before writing
 user-facing text in any other file. `typography.md` loads only with style,
 markup, font and brand files: it names the fonts and type treatments to avoid,
-and mandates no font.
+and mandates no font. `widgets.md` loads with HTML and component files, and
+`working.md` points to it too: dialogs, menus and tooltips come from the
+platform or one headless library.
 
 Decided work lives in issues. The roadmap holds direction and, under "Ideas",
 what is not decided yet. An agent files a defect it finds as an issue and lists
