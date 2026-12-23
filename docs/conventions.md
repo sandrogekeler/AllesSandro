@@ -99,8 +99,9 @@ in `AGENTS.md`, never in the other two. Path-specific guidance goes in
 
 Three rules have no `paths:` and load in every session:
 
-- `working.md`: how an agent works. Where it finds what is wanted, when it
-  plans first, when it asks, what it never does without a yes, how it reports.
+- `working.md`: how an agent works. Where it finds what is wanted, where it
+  looks for something to reuse, when it plans first, when it asks, what it never
+  does without a yes, how it reports.
   A session with nobody watching records its question in the pull request
   instead of guessing.
 - `writing.md`: how anything written for a reader reads.
