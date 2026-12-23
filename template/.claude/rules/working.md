@@ -16,7 +16,7 @@
   when no rule does, or it spans modules, an interface, data or a dependency.
 - A defect found on the way becomes an issue. An idea goes under
   "Follow-ups" in the pull request, not into the change.
-- Before writing text a user reads, read `.claude/rules/copy.md`.
+- In `.claude/rules/`, read `copy.md` before user text, `widgets.md` before UI.
 - Never weaken a test or check, or skip a hook, to get green. Report a
   wrong test instead. A symptom back a third time: stop, find its cause.
 - Before calling a change done, run it and look: replay what was asked,
