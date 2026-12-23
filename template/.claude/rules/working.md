@@ -11,12 +11,12 @@
   say which. A choice that changes what gets built: ask. With nobody there
   to answer, ask in the pull request and build only what it leaves open.
 - Never without a yes: push to the default branch, tag, release, delete a
-  branch or data, change repo settings, labels or secrets, send anything
-  outside the repo, spend money.
-- A change across several parts of the code starts with a short plan.
-- A defect found on the way becomes an issue. An idea goes under
-  "Follow-ups" in the pull request, not into the change.
-- In `.claude/rules/`, read `copy.md` before user text, `widgets.md` before UI.
+  branch or data, change settings or secrets, spend money, post outside GitHub.
+- Before building, state what changes and which rule covers it. Plan first
+  when no rule does, or it spans modules, an interface, data or a dependency.
+- A defect on the way becomes an issue, an idea a "Follow-ups" line in the PR.
+- Open files with the Read tool before changing them: shell pipes skip their
+  `.claude/rules/`. Read `copy.md` there for user text, `widgets.md` for UI.
 - Never weaken a test or check, or skip a hook, to get green. Report a
   wrong test instead. A symptom back a third time: stop, find its cause.
 - Before calling a change done, run it and look: replay what was asked,

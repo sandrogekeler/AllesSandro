@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the memory budget (suite-memory.py) and failure reinterpretation.
+"""Tests for the memory budget and reading list (suite-memory.py) and failure
+reinterpretation.
 
 Run it from a directory that also holds the suite-*.py files, as
 .github/workflows/ci.yml does.
@@ -484,6 +485,47 @@ with tempfile.TemporaryDirectory() as tmp:
     write(root, "agent_docs/ROADMAP.md", "## Now\n\n- [ ] Ship the scanner\n")
     (result,) = runner.run_placeholders(str(root))
     check("filled docs pass", result.status, runner.PASS)
+
+# ── The rules an agent still has to read are named from the changed files ─────
+for pattern, rel, want in [
+    ("backend/**", "backend/services/a.go", True),
+    ("**/*.{jsx,tsx}", "App.tsx", True),
+    ("**/*.{jsx,tsx}", "src/ui/App.tsx", True),
+    ("**/*.{jsx,tsx}", "src/ui/App.ts", False),
+    ("**/net/**", "menu/src/net/A.java", True),
+    ("requirements*.txt", "requirements-dev.txt", True),
+    ("*.md", "docs/a.md", False),
+    ("app.go", "appXgo", False),
+]:
+    check(f"{pattern} against {rel}", check_mod.matches(pattern, rel), want)
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+
+    def git(*args: str) -> None:
+        identity = ["-c", "user.name=test", "-c", "user.email=test@example.com"]
+        subprocess.run(["git", *identity, *args], cwd=root, check=True, capture_output=True)
+
+    write(root, ".claude/rules/go.md", '---\npaths:\n  - "**/*.go"\n---\n# Go\n')
+    write(root, ".claude/rules/ui.md", "---\npaths:\n  - 'ui/**'\n---\n# UI\n")
+    write(root, ".claude/rules/docs.md", "---\npaths:\n  - docs/**\n---\n# Docs\n")
+    write(root, ".claude/rules/working.md", "# Working\n")
+    write(root, "agent_docs/HEALTH_CHECKLIST.md", "# Health\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "init")
+    check("no default branch lists nothing", check_mod.reading_list(str(root)), [])
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    check("no change lists nothing", check_mod.reading_list(str(root)), [])
+    write(root, "main.go", "package main\n")
+    git("add", "-A")
+    git("commit", "-qm", "change")
+    write(root, "ui/new.txt", "untracked\n")
+    check(
+        "committed and untracked files both count, unmatched rules do not",
+        check_mod.reading_list(str(root)),
+        [".claude/rules/go.md", ".claude/rules/ui.md", "agent_docs/HEALTH_CHECKLIST.md"],
+    )
 
 # ── Report ─────────────────────────────────────────────────────────────────
 if failures:
