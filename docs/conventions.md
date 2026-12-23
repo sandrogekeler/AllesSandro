@@ -115,6 +115,18 @@ and mandates no font. `widgets.md` loads with HTML and component files, and
 `working.md` points to it too: dialogs, menus and tooltips come from the
 platform or one headless library.
 
+A rule with `paths:` reaches Claude only when it opens a matching file with its
+Read, Write or Edit tool or a plain one-file command such as `cat file`. A
+piped, chained or multi-file shell command skips it, and compaction summarizes
+it away until a matching file is opened again. So `working.md` asks for the Read
+tool, and `suite-check.py` ends with the rules that match the changed files plus
+`agent_docs/HEALTH_CHECKLIST.md`. The list is a reminder, not a gate: a rule
+that must hold is a check in `.claude/suite.json`.
+
+The template ships no hooks. A cloud session in a project, or one with several
+repositories, does not run a repo's hooks or apply its permission rules
+([settings](https://code.claude.com/docs/en/settings)).
+
 Decided work lives in issues. The roadmap holds direction and, under "Ideas",
 what is not decided yet. An agent files a defect it finds as an issue and lists
 an idea under "Follow-ups" in its pull request; it does not add to the roadmap
