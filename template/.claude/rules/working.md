@@ -5,9 +5,9 @@
   and recent merges: a plan they contradict is a question, not an order.
 - Never describe code you have not opened. A fact about a tool, API or
   version comes from its official docs or a run. Name the source.
-- Ask only what the repo, the docs or a quick test cannot answer. Of two close
-  readings, take the likelier and say which. A choice that changes what gets
-  built: ask, in the pull request if nobody is there, and build only the rest.
+- Ask only what the repo, docs or a quick test cannot answer. If readings lead
+  to a similar change, take the likelier and say which. If they change what
+  gets built, ask, in the pull request if nobody is there, and build the rest.
 - Never without a yes: push to the default branch, tag, release, delete a
   branch or data, change settings or secrets, spend money, post outside GitHub.
 - Before building something new, search the codebase, platform and installed
