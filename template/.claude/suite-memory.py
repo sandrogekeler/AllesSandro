@@ -266,13 +266,16 @@ def matches(pattern, rel):
 
 
 def git_lines(root, *args):
-    proc = subprocess.run(
-        ["git", "-c", "core.quotepath=off", *args],
-        cwd=root,
-        capture_output=True,
-        encoding="utf-8",
-        check=False,
-    )
+    try:
+        proc = subprocess.run(
+            ["git", "-c", "core.quotepath=off", *args],
+            cwd=root,
+            capture_output=True,
+            encoding="utf-8",
+            check=False,
+        )
+    except OSError:
+        return []
     return proc.stdout.splitlines() if proc.returncode == 0 else []
 
 
