@@ -36,6 +36,8 @@ search for what a search can find: dashes, separators, font names, literals.
 - If anything visible changed, open it in a browser at 390 px and 1280 px wide,
   take screenshots and look at them. Motion needs a strip of frames.
 
+Only a break of a written rule counts. Taste in design or layout does not.
+
 ## 3. Fix
 
 - Fix every break in the changed files, then run the repo's checks and look at
