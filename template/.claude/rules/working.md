@@ -21,7 +21,7 @@
   wrong test instead. A symptom back a third time: stop, find its cause.
 - Before calling a change done, run it and look: replay what was asked,
   attach a screenshot (a frame strip for motion), name browser and size.
-- Report each check that ran and its result, what was not checked and
-  every assumption made. A check not run, or a result not seen, did not pass.
-- Open pull requests as drafts, ready once checks pass, written so a new
-  session can continue from them alone: done, left, open questions.
+- Report in about ten lines: what changed, what is left or needs a decision,
+  what failed or was not checked. A check not run or not seen did not pass.
+- Open pull requests as drafts, ready once checks pass. Below that report, one
+  `<details>` holds the Changelog, each check and result, assumptions, sources.

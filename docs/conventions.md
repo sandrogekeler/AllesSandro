@@ -56,9 +56,18 @@ keeps those.
 
 ## Pull requests
 
-One PR per piece of work, not per tweak. Its body's `## Changelog` section
-lists each change on its own line, and the release notes list each line under
-the section its type names:
+One PR per piece of work, not per tweak.
+
+The body has two parts. The first, about ten lines, is what someone reads
+before merging: what changed and why, what is left or needs a decision, and
+what failed or was not checked. One `<details>` below it holds the rest for a
+reviewer or the next session: the Changelog, each check and its result,
+assumptions, sources and follow-ups. A failed check always stays in the first
+part. The pull request template has this shape and is locked, so it cannot
+drift from the rule in `working.md`.
+
+The `## Changelog` section lists each change on its own line, and the release
+notes list each line under the section its type names:
 
 ```markdown
 ## Changelog
