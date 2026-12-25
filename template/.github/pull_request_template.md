@@ -17,6 +17,8 @@ lines in all. Delete one that has nothing to say.
 
 ## Failed or not checked
 
+<!-- Includes any check or lint rule you suppressed. -->
+
 <details>
 <summary>Changelog, checks and sources</summary>
 

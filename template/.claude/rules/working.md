@@ -22,6 +22,6 @@
 - Before calling a change done, run it and look: replay what was asked,
   attach a screenshot (a frame strip for motion), name browser and size.
 - Report in about ten lines: what changed, what is left or needs a decision,
-  what failed or was not checked. A check not run or not seen did not pass.
+  what failed, was suppressed or not checked. A check not seen did not pass.
 - Open pull requests as drafts, ready once checks pass. Below that report, one
   `<details>` holds the Changelog, each check and result, assumptions, sources.
