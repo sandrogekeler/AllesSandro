@@ -23,6 +23,12 @@ a part works and why.
   single word in a headline set apart by colour or italic. Two facts become
   two elements, or words: "Frangfurd" with "Pack 1.0.18" beneath it, not
   "Frangfurd · Pack 1.0.18".
+- Where space alone groups, the gap inside a group is visibly smaller than the
+  gap to the next group, and a heading sits closer to its own content than to
+  what is above it. A border or background already groups: cards may sit closer
+  together than their own padding. Rows and columns may differ, but each keeps
+  one gap. Take gaps from the project's scale, keep their order on a phone and
+  judge them in a screenshot.
 - Decoration carries information or goes. A tag or pill marks only a status
   or a filter the user acts on. No border box or divider where spacing already
   groups or separates. No gradient, dither or ASCII art as background or
@@ -38,5 +44,11 @@ a part works and why.
 - A header fact's label is a plain noun, its value a number and unit: "Duration
   ~20 min", not "Takes about twenty minutes". The same fact carries the same
   label on every page.
-- A line that wraps to leave one or two words gets a shorter sentence, not a
-  wider box.
+- Limit line width only for running text. A short line uses the full width of
+  its column. If it still wraps, it breaks between phrases, and one or two
+  words left alone mean a shorter sentence.
+- Never invent proof: user numbers, results, ratings, quotes, customer names or
+  logos. Use only what the project or its owner provides and name the source in
+  the pull request. With no source, leave it out of the page and list it there.
+  Sample data in a demo or mockup may be invented if nobody could take it for a
+  real customer or result.

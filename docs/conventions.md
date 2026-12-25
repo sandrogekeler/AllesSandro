@@ -107,8 +107,9 @@ Three rules have no `paths:` and load in every session:
 - `writing.md`: how anything written for a reader reads.
 - `simplicity.md`: the code and wording limits below.
 
-`copy.md` holds the rules for copy a user reads, which leaves out how things
-work; developer docs may explain it. It loads with markup, style, component and
+`copy.md` holds the rules for copy a user reads and how it is laid out: spacing
+and line width. That copy leaves out how things work, which developer docs may
+explain, and never invents proof. It loads with markup, style, component and
 Markdown files, and `working.md` sends an agent to it before writing
 user-facing text in any other file. `typography.md` loads only with style,
 markup, font and brand files: it names the fonts and type treatments to avoid,
