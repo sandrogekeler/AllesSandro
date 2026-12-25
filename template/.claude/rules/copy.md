@@ -44,10 +44,9 @@ a part works and why.
 - A header fact's label is a plain noun, its value a number and unit: "Duration
   ~20 min", not "Takes about twenty minutes". The same fact carries the same
   label on every page.
-- Limit line width only for running text. The box of a short line is as wide as
-  its column, but the text is never sized to fill it. A heading that still
-  wraps breaks between phrases. One or two words left alone on a line mean a
-  shorter sentence.
+- Limit line width only for running text. Any other line wraps only when its
+  column has no room left. A heading that still wraps breaks between phrases.
+  One or two words left alone on a line mean a shorter sentence.
 - Never invent proof: user numbers, results, ratings, quotes, customer names or
   logos. Use only what the project or its owner provides and name the source in
   the pull request. With no source, leave it out of the page and list it there.
