@@ -1,0 +1,6 @@
+{
+  "name": "allessandro",
+  "description": "Skills for work that follows the AllesSandro and AllesGlatt conventions",
+  "owner": { "name": "Alessandro Gekeler" },
+  "plugins": [{ "name": "allessandro", "source": "./plugin" }]
+}
