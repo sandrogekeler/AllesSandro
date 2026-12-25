@@ -53,4 +53,5 @@ Lead with the number of breaks found and fixed. Then list:
 - each rule file opened, and the browser and widths looked at
 - what was not checked
 
-If a pull request is open for this work, put the same list in its description.
+If a pull request is open for this work, push the fixes to it and put the same
+list in its description.

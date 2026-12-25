@@ -164,7 +164,9 @@ computer: `/plugin install allessandro --marketplace sandrogekeler/AllesSandro`.
 The manifests carry no `version`, so every commit on `main` that changes
 `plugin/` is a new version, without a template tag. A skill joins the plugin
 when the same instruction keeps being typed by hand: its name and description
-load into every session.
+load into every session. A skill here never sets `disable-model-invocation`:
+in a project thread Claude starts the skill the user typed, and that setting
+blocks it.
 
 ## Cloud setup script
 
