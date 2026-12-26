@@ -68,7 +68,7 @@ done
 # The gate reads a Changelog section with this parser whether or not the
 # project generates release notes, so it ships either way.
 [ -f "$WORK/out/bare/.github/scripts/changelog-section.py" ] || fail "bare has no changelog-section.py"
-for rule in working writing copy simplicity widgets; do
+for rule in working writing copy simplicity interface; do
   [ -f "$WORK/out/bare/.claude/rules/$rule.md" ] || fail "bare has no $rule rule"
 done
 [ -f "$WORK/out/bare/.github/workflows/issue-priority.yml" ] || fail "bare has no issue-priority workflow"
@@ -78,6 +78,10 @@ done
 [ -f "$WORK/out/bare/.claude/rules/typography.md" ] || fail "bare has no typography rule"
 out=$(printf '## Changelog\n- fix: One\n- bgu: Two\n' | python3 -I "$WORK/out/bare/.github/scripts/changelog-section.py")
 [ "$out" = '{"entries": [["fix", "One"]], "errors": ["line 2: unknown type '"'"'bgu'"'"'"]}' ] || fail "changelog-section.py parsed: $out"
+# The Changelog sits in the folded part of the pull request template.
+out=$(sed 's/^## How it was verified/- fix: One\n\n&/' "$WORK/out/bare/.github/pull_request_template.md" |
+  python3 -I "$WORK/out/bare/.github/scripts/changelog-section.py")
+[ "$out" = '{"entries": [["fix", "One"]], "errors": []}' ] || fail "changelog-section.py parsed the pull request template: $out"
 [ ! -e "$WORK/out/bare/LICENSE" ] || fail "bare has a LICENSE without choosing one"
 echo "ok  bare"
 

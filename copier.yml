@@ -36,7 +36,6 @@ _skip_if_exists:
   - .github/dependabot.yml
   - .github/labels.json
   - .github/changelog.json
-  - .github/pull_request_template.md
   - .github/ISSUE_TEMPLATE/**
 
 project_name:

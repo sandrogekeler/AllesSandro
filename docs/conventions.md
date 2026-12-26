@@ -7,6 +7,17 @@ agent-doc skeletons, Claude Code settings floor, the health runner. Anything
 true of one project or one product family belongs in that project. If a locked file needs to differ between
 projects, it becomes a question in `copier.yml` or moves to the seeded tier.
 
+## Changing a rule
+
+A rule states what holds in general, never the one fault that prompted it. When
+something goes wrong, first look for the rule that should have covered it and
+reword that one. Add a rule only when none does.
+
+- One rule, one file, and only always-loaded when every session needs it.
+- Short enough to follow, concrete enough to check. An example stays only where
+  the rule is misread without it.
+- A rule keeps a design from being broken or generic. It never picks the design.
+
 ## Labels
 
 Every PR needs at least one `area:` label and either a `## Changelog` section
@@ -56,9 +67,18 @@ keeps those.
 
 ## Pull requests
 
-One PR per piece of work, not per tweak. Its body's `## Changelog` section
-lists each change on its own line, and the release notes list each line under
-the section its type names:
+One PR per piece of work, not per tweak.
+
+The body has two parts. The first, about ten lines, is what someone reads
+before merging: what changed and why, what is left or needs a decision, and
+what failed or was not checked. One `<details>` below it holds the rest for a
+reviewer or the next session: the Changelog, each check and its result,
+assumptions, sources and follow-ups. A failed or suppressed check always stays in
+the first part. The pull request template has this shape and is locked, so it cannot
+drift from the rule in `working.md`.
+
+The `## Changelog` section lists each change on its own line, and the release
+notes list each line under the section its type names:
 
 ```markdown
 ## Changelog
@@ -105,16 +125,19 @@ Three rules have no `paths:` and load in every session:
   A session with nobody watching records its question in the pull request
   instead of guessing.
 - `writing.md`: how anything written for a reader reads.
-- `simplicity.md`: the code and wording limits below.
+- `simplicity.md`: the code limits.
 
-`copy.md` holds the rules for copy a user reads, which leaves out how things
-work; developer docs may explain it. It loads with markup, style, component and
-Markdown files, and `working.md` sends an agent to it before writing
-user-facing text in any other file. `typography.md` loads only with style,
-markup, font and brand files: it names the fonts and type treatments to avoid,
-and mandates no font. `widgets.md` loads with HTML and component files, and
-`working.md` points to it too: dialogs, menus and tooltips come from the
-platform or one headless library.
+The others load with the files they are about:
+
+- `copy.md`: the words a user reads. Loads with markup, component and Markdown
+  files.
+- `interface.md`: what a user sees and operates: screens, inputs, controls,
+  spacing, decoration. Loads with markup, style and component files.
+- `typography.md`: fonts and type treatments to avoid. Loads with markup, style,
+  component, font and brand files.
+
+`working.md` sends an agent to the first two for user text and UI in any other
+file, such as Kotlin or Rust.
 
 A rule with `paths:` reaches Claude only when it opens a matching file with its
 Read, Write or Edit tool or a plain one-file command such as `cat file`. A
@@ -137,13 +160,9 @@ Anything an agent must always see is a file in the repo, not a plugin:
 declaring a plugin in `.claude/settings.json` does not install it in cloud or
 unattended sessions.
 
-`.claude/rules/simplicity.md` sets the code limits (no
-abstraction with one user, no unused option, no second way, no code without a
-caller, every caller reached, a test for new logic, `shortcut:` comments for
-known limits, and what is never cut for size) and the wording limits (test
-names 60 characters, scanned labels 20, inline messages 140). The numbers are
-the convention; a project gates them with its own tests where it has the
-surface.
+The length limits (test names 60 characters in `simplicity.md`, scanned labels
+20 and messages beside controls 140 in `copy.md`) are the convention. A project
+gates them with its own tests where it has the surface.
 
 Docs describe what is on disk, in the present tense. Intent goes in the roadmap.
 
