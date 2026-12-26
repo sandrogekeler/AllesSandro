@@ -40,5 +40,7 @@ copier.yml            questions, seeded list
 template/             what a project receives
 schemas/              JSON schema for each project's .claude/suite.json
 tests/                template render + update tests (run in CI)
+plugin/               Claude plugin with /allessandro:check (docs/conventions.md)
+.claude-plugin/       lets Claude install that plugin from this repo
 ```
 

@@ -166,6 +166,28 @@ gates them with its own tests where it has the surface.
 
 Docs describe what is on disk, in the present tense. Intent goes in the roadmap.
 
+## Claude plugin
+
+`plugin/` is a Claude plugin for what the user types by hand, and
+`.claude-plugin/marketplace.json` lets Claude install it from this repo.
+`/allessandro:check` checks finished work against the rules and the health
+checklist, fixes what breaks one and reports the evidence. The skill holds only
+the steps. The rules stay in `template/.claude/rules/`, so there is one copy of
+them.
+
+To have it in every cloud session, open
+[claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose Add >
+Add marketplace, enter `sandrogekeler/AllesSandro`, turn on Sync automatically
+and add the `allessandro` plugin. It loads in sessions started after that. On a
+computer: `/plugin install allessandro --marketplace sandrogekeler/AllesSandro`.
+
+The manifests carry no `version`, so every commit on `main` that changes
+`plugin/` is a new version, without a template tag. A skill joins the plugin
+when the same instruction keeps being typed by hand: its name and description
+load into every session. A skill here never sets `disable-model-invocation`:
+in a project thread Claude starts the skill the user typed, and that setting
+blocks it.
+
 ## Cloud setup script
 
 A project whose Claude Code cloud sessions need a tool installed keeps the

@@ -39,3 +39,7 @@ jobs:
       # issue, so an invalid seeded renovate.json fails silently downstream.
       - name: Renovate config
         run: npx --yes --package renovate@44.188.2 renovate-config-validator --strict template/renovate.json
+      # An invalid manifest stops the plugin from syncing, with nothing here to
+      # show it. Not --strict: that demands the version left out on purpose.
+      - name: Claude plugin
+        run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate .
