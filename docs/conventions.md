@@ -151,9 +151,10 @@ Docs describe what is on disk, in the present tense. Intent goes in the roadmap.
 
 `plugin/` is a Claude plugin for what the user types by hand, and
 `.claude-plugin/marketplace.json` lets Claude install it from this repo.
-`/allessandro:check` checks finished work against the rules, fixes what breaks
-one and reports the evidence. The skill holds only the steps. The rules stay in
-`template/.claude/rules/`, so there is one copy of them.
+`/allessandro:check` checks finished work against the rules and the health
+checklist, fixes what breaks one and reports the evidence. The skill holds only
+the steps. The rules stay in `template/.claude/rules/`, so there is one copy of
+them.
 
 To have it in every cloud session, open
 [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose Add >
