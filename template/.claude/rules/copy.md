@@ -24,5 +24,6 @@ The words on websites, in apps and in docs for users. Docs for developers
   beside controls at most 140. Neither wraps. The full text goes in the
   description or a tooltip.
 - Never invent proof: user numbers, results, ratings, quotes, customers. Use
-  what the owner provides and name its source in the pull request. List there
-  what is missing. Sample data is fine where nobody could take it for real.
+  what the owner provides and name its source in the pull request. Without a
+  source, leave it off the page, placeholder included, and list it there. A
+  demo may use sample data nobody could take for real.
