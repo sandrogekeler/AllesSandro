@@ -11,7 +11,10 @@ references. These rules keep it working and free of generated-page habits.
 
 - An interface looks right and works on every screen, with every input and at
   every moment: phone and desktop, touch and keyboard, used slowly or fast,
-  while it moves, loads, is empty or fails.
+  while it loads, is empty or fails.
+- Motion is continuous: anything that moves, grows or fades passes through every
+  value in between, and the parts of one thing move as one. Check it slowed
+  down, frame by frame. A jump is there only when the design asks for one.
 - A control (dialog, menu, select, combobox, tooltip) comes from the platform
   or the one headless library named in `agent_docs/DEPENDENCIES.md`. Never
   hand-write its focus, keyboard or ARIA handling.
