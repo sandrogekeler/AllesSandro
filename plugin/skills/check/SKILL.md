@@ -38,7 +38,8 @@ search for what a search can find: dashes, separators, font names, literals.
   leave out, what a request costs. A budget nobody set or measured is reported
   as not checked.
 - Run what changed as its users or callers will, with bad input too. If anything
-  visible changed, open it in a browser at 390 px and 1280 px wide, take
+  visible changed, open it in Chromium, Firefox and WebKit at 390 px and 1280 px
+  wide. Use it the way a visitor would, several times without reloading, take
   screenshots and look at them. Motion needs a strip of frames.
 
 Only a break of a written rule or checklist item counts. Taste in design or
@@ -46,8 +47,8 @@ layout does not.
 
 ## 3. Fix
 
-- Fix every break in the changed files, then run the repo's checks and look at
-  the result again.
+- Fix every break in the changed files, then run the repo's checks and use
+  the result again in the same way.
 - Leave and report: what the user explicitly asked for, a fix that would change
   the design or behaviour they approved, and breaks in files this work did not
   touch.
@@ -58,7 +59,7 @@ Lead with the number of breaks found and fixed. Then list:
 
 - each break: the rule or checklist item, `file:line`, and the fix
 - what was left, and why
-- each rule file opened, what was run, and the browser and widths looked at
+- each rule file opened, what was run, and the browsers and widths looked at
 - what was not checked
 
 If a pull request is open for this work, push the fixes to it and put the same
