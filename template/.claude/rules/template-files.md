@@ -15,7 +15,7 @@ paths:
   - ".claude/rules/template-files.md"
   - ".claude/rules/working.md"
   - ".claude/rules/copy.md"
-  - ".claude/rules/widgets.md"
+  - ".claude/rules/interface.md"
 ---
 
 # Files that come from AllesSandro
@@ -28,7 +28,7 @@ by Renovate (`.copier-answers.yml` records the version). Two kinds of file:
   (CodeQL and Scorecard only on a public repo) and the optional `aislop.yml`,
   `claude.yml`, `gemini.yml`, `.aislop/base.yml`, `.github/scripts/changelog-section.py`,
   `.github/scripts/release-notes.py`, `.github/pull_request_template.md`,
-  `.claude/rules/{template-files,working,writing,copy,simplicity,typography,widgets}.md`.
+  `.claude/rules/{template-files,working,writing,copy,simplicity,typography,interface}.md`.
   A local edit is kept but shows up as a merge conflict on the next template update.
 - **Seeded** (created once, owned by this repo): everything else.
 

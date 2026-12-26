@@ -68,7 +68,7 @@ done
 # The gate reads a Changelog section with this parser whether or not the
 # project generates release notes, so it ships either way.
 [ -f "$WORK/out/bare/.github/scripts/changelog-section.py" ] || fail "bare has no changelog-section.py"
-for rule in working writing copy simplicity widgets; do
+for rule in working writing copy simplicity interface; do
   [ -f "$WORK/out/bare/.claude/rules/$rule.md" ] || fail "bare has no $rule rule"
 done
 [ -f "$WORK/out/bare/.github/workflows/issue-priority.yml" ] || fail "bare has no issue-priority workflow"
