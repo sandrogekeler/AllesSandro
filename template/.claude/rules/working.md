@@ -25,3 +25,5 @@
   what failed, was suppressed or not checked. A check not seen did not pass.
 - Open pull requests as drafts, ready once checks pass. Below that report, one
   `<details>` holds the Changelog, each check and result, assumptions, sources.
+- Every time a pull request changes, write its report anew for the whole of it,
+  ten lines at most: merge points, cut what the diff or the app shows.
