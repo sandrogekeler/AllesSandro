@@ -21,6 +21,13 @@
   wrong test instead. A symptom back a third time: stop, find its cause.
 - Before calling a change done, use it as its users will, look for what is
   wrong and fix it. Attach a screenshot (frames for motion), name browser, size.
+- Look at several views or frames as one sheet, never picture by picture.
+- Heavy work such as 3D rendering or a simulation runs on a graphics card that
+  nothing else is using. Without one, ask to use a local one, and until then keep
+  checking your work on small pictures.
+- A brief for another agent names the task and points to `AGENTS.md` and
+  `.claude/rules/`. It never sums them up or calls its own list complete.
+- A generated file the repo ships is committed with the script that makes it.
 - Report in about ten lines: what changed, what is left or needs a decision,
   what failed, was suppressed or not checked. A check not seen did not pass.
 - Open pull requests as drafts, ready once checks pass. Below that report, one
